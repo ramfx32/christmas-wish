@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07131f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta property="og:title" content="Christmas Surprise 🎄" />
+  <meta property="og:description" content="Unakkaga oru special Christmas surprise wait pannudhu ✨" />
+  <meta property="og:type" content="website" />
+  <title>Christmas Surprise 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #050d17;
+      --bg-mid: #0a1b2c;
+      --bg-bottom: #0d231d;
+      --gold: #ffd36e;
+      --gold-deep: #e09f2d;
+      --crimson: #e63946;
+      --emerald: #1b6b46;
+      --emerald-light: #2ca069;
+      --glass-bg: rgba(14, 29, 44, 0.72);
+      --glass-border: rgba(255, 211, 110, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #b8c7d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 18%, #122b3e 0%, var(--bg-mid) 45%, var(--bg-top) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Ambient winter backdrop */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 211, 110, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(230, 57, 70, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(44, 160, 105, 0.12) 0%, transparent 55%);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      min-height: 36px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(10px);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Speech Bubble */
+    .speech-wrap {
+      width: 100%;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      transition: all 0.4s ease;
+    }
+
+    .speech-bubble {
+      position: relative;
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 18px;
+      height: 18px;
+      background: rgba(14, 29, 44, 0.9);
+      border-right: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .speech-bubble.error {
+      border-color: rgba(230, 57, 70, 0.65);
+      animation: gentleShake 0.45s ease;
+    }
+
+    .speech-bubble.blessed {
+      border-color: rgba(255, 211, 110, 0.7);
+      box-shadow: 0 14px 40px rgba(255, 211, 110, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .speaker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .speech-text {
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #ffffff;
+      min-height: 28px;
+    }
+
+    .speech-text .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--gold);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    .speech-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Christmas Tree Stage */
+    .tree-stage {
+      position: relative;
+      width: 250px;
+      max-width: 72vw;
+      margin: 4px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tree-stage.compact {
+      width: 165px;
+      margin-bottom: 4px;
+    }
+
+    body.keyboard-open .tree-stage {
+      width: 148px;
+      margin: 0 auto 6px;
+    }
+
+    body.keyboard-open .speech-bubble {
+      padding: 12px 14px;
+    }
+
+    body.keyboard-open .speech-text {
+      font-size: 16px;
+    }
+
+    .tree-aura {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 211, 110, 0.24) 0%, rgba(44, 160, 105, 0.14) 45%, transparent 72%);
+      filter: blur(12px);
+      pointer-events: none;
+      animation: pulseAura 3.2s ease-in-out infinite;
+    }
+
+    .tree-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+      animation: treeFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Star glow & twinkle lights */
+    .star-top {
+      transform-origin: 150px 32px;
+      animation: starPulse 2.2s ease-in-out infinite;
+    }
+
+    .bulb {
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+    .bulb.b2 { animation-delay: 0.4s; }
+    .bulb.b3 { animation-delay: 0.8s; }
+    .bulb.b4 { animation-delay: 1.2s; }
+    .bulb.b5 { animation-delay: 1.5s; }
+
+    /* Talking mouth & blinking eyes */
+    .tree-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: eyeBlink 4.8s infinite;
+    }
+
+    .tree-mouth {
+      transform-origin: center;
+      transform-box: fill-box;
+      transition: transform 0.12s ease;
+    }
+
+    .tree-stage.talking .tree-mouth {
+      animation: mouthTalk 0.28s ease-in-out infinite alternate;
+    }
+
+    /* Login Card */
+    .login-card {
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .login-card.hidden {
+      display: none;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 211, 110, 0.32);
+      background: rgba(5, 13, 23, 0.72);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: inherit;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .name-input::placeholder {
+      color: #8397ad;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(255, 211, 110, 0.16);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd36e 0%, #f4a236 55%, #e76f51 100%);
+      color: #1c1005;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(244, 162, 54, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Live Merry Christmas Hero */
+    .wish-section {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .wish-section.visible {
+      display: flex;
+    }
+
+    .merry-banner {
+      width: 100%;
+      padding: 18px 14px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(230, 57, 70, 0.22), rgba(255, 211, 110, 0.14), rgba(27, 107, 70, 0.25));
+      border: 1px solid rgba(255, 211, 110, 0.48);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 211, 110, 0.18);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: scale(0.86) translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .merry-banner.live {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .merry-eyebrow {
+      font-size: 12px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .merry-title {
+      font-family: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+      font-size: clamp(30px, 8.5vw, 42px);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #fff5d6 0%, #ffd36e 32%, #ff9b85 64%, #fff5d6 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 3.2s linear infinite;
+      text-shadow: 0 0 30px rgba(255, 211, 110, 0.22);
+    }
+
+    .merry-name-tag {
+      margin-top: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      color: #ffecec;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sequential Photo Gallery */
+    .gallery-list {
+      width: 100%;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .memory-card {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(12, 24, 38, 0.85);
+      border: 1px solid rgba(255, 211, 110, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      opacity: 0;
+      transform: translateY(34px) scale(0.94);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .memory-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .memory-img-wrap {
+      position: relative;
+      width: 100%;
+      background: #07111b;
+    }
+
+    .memory-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .memory-caption {
+      padding: 15px 16px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16, 33, 50, 0.95) 0%, rgba(10, 21, 33, 1) 100%);
+      border-top: 1px solid rgba(255, 211, 110, 0.16);
+    }
+
+    .bottom-actions {
+      width: 100%;
+      margin-top: 22px;
+      display: none;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .bottom-actions.visible {
+      display: flex;
+    }
+
+    .ghost-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(4, 9, 16, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 78dvh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 211, 110, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @keyframes treeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 8px #ffd36e); }
+      50% { transform: scale(1.12) rotate(5deg); filter: drop-shadow(0 0 18px #ffe79e); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.1); }
+    }
+
+    @keyframes mouthTalk {
+      0% { transform: scaleY(0.45) scaleX(0.95); }
+      100% { transform: scaleY(1.25) scaleX(1.05); }
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="app-shell">
+    <div class="top-bar">
+      <div class="badge-pill">🎄 Christmas Wish</div>
+      <div style="display:flex; gap:8px;">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle festive sound" title="Toggle sound">🔊</button>
+        <button id="reset-top" class="icon-btn" type="button" aria-label="Back to home" title="Home" style="display:none;">🏠</button>
+      </div>
+    </div>
+
+    <!-- Talking Tree Speech Bubble -->
+    <section class="speech-wrap">
+      <div id="speech-bubble" class="speech-bubble">
+        <div class="speaker-label">✨ Talking Christmas Tree</div>
+        <div id="speech-text" class="speech-text"></div>
+        <div id="speech-sub" class="speech-sub"></div>
+      </div>
+    </section>
+
+    <!-- Animated Talking Christmas Tree -->
+    <section id="tree-stage" class="tree-stage" aria-label="Talking Christmas Tree">
+      <div class="tree-aura"></div>
+      <svg class="tree-svg" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="treeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2eb872" />
+            <stop offset="100%" stop-color="#135d3b" />
+          </linearGradient>
+          <linearGradient id="treeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#25a062" />
+            <stop offset="100%" stop-color="#0f4c30" />
+          </linearGradient>
+          <linearGradient id="treeGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1f8a54" />
+            <stop offset="100%" stop-color="#0b3b24" />
+          </linearGradient>
+          <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4b8" />
+            <stop offset="50%" stop-color="#ffd36e" />
+            <stop offset="100%" stop-color="#e09f2d" />
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5c361d" />
+            <stop offset="50%" stop-color="#7c4b2a" />
+            <stop offset="100%" stop-color="#482914" />
+          </linearGradient>
+        </defs>
+
+        <!-- Snow ground -->
+        <ellipse cx="150" cy="322" rx="115" ry="18" fill="rgba(225, 242, 255, 0.18)" />
+
+        <!-- Trunk -->
+        <rect x="132" y="268" width="36" height="48" rx="6" fill="url(#trunkGrad)" />
+
+        <!-- Bottom foliage tier -->
+        <path d="M150 155 C115 202, 65 245, 42 276 C95 288, 205 288, 258 276 C235 245, 185 202, 150 155 Z" fill="url(#treeGrad3)" />
+        <!-- Middle foliage tier -->
+        <path d="M150 100 C118 142, 82 182, 58 214 C108 226, 192 226, 242 214 C218 182, 182 142, 150 100 Z" fill="url(#treeGrad2)" />
+        <!-- Top foliage tier -->
+        <path d="M150 48 C126 86, 98 118, 78 148 C118 158, 182 158, 222 148 C202 118, 174 86, 150 48 Z" fill="url(#treeGrad1)" />
+
+        <!-- Garland curves -->
+        <path d="M98 142 Q150 164 202 142" fill="none" stroke="rgba(255,211,110,0.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7" />
+        <path d="M74 208 Q150 236 226 208" fill="none" stroke="rgba(255,211,110,0.55)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 8" />
+        <path d="M56 270 Q150 296 244 270" fill="none" stroke="rgba(255,211,110,0.55)" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 9" />
+
+        <!-- Glowing Star Topper -->
+        <g class="star-top">
+          <polygon points="150,8 157,24 174,26 161,37 165,54 150,45 135,54 139,37 126,26 143,24" fill="url(#starGrad)" />
+        </g>
+
+        <!-- Friendly Talking Face on Middle/Top Tier -->
+        <g class="tree-face">
+          <!-- Rosy cheeks -->
+          <ellipse cx="118" cy="134" rx="8" ry="4.5" fill="rgba(255, 120, 140, 0.55)" />
+          <ellipse cx="182" cy="134" rx="8" ry="4.5" fill="rgba(255, 120, 140, 0.55)" />
+          <!-- Eyes -->
+          <g class="tree-eye">
+            <circle cx="130" cy="122" r="6.5" fill="#0d1b2a" />
+            <circle cx="128" cy="119.5" r="2.3" fill="#ffffff" />
+          </g>
+          <g class="tree-eye">
+            <circle cx="170" cy="122" r="6.5" fill="#0d1b2a" />
+            <circle cx="168" cy="119.5" r="2.3" fill="#ffffff" />
+          </g>
+          <!-- Animated Talking Mouth -->
+          <ellipse class="tree-mouth" cx="150" cy="140" rx="10" ry="6.5" fill="#4a0f1c" stroke="#ffd36e" stroke-width="1.5" />
+        </g>
+
+        <!-- Twinkling Ornaments / Fairy Lights -->
+        <circle class="bulb b1" cx="112" cy="156" r="5.5" fill="#ff5964" />
+        <circle class="bulb b2" cx="186" cy="160" r="5.5" fill="#ffd36e" />
+        <circle class="bulb b3" cx="148" cy="176" r="6" fill="#63d2ff" />
+        <circle class="bulb b4" cx="92" cy="204" r="6" fill="#ffd36e" />
+        <circle class="bulb b5" cx="206" cy="206" r="6" fill="#ff5964" />
+        <circle class="bulb b2" cx="132" cy="222" r="5.5" fill="#fff3b0" />
+        <circle class="bulb b1" cx="172" cy="226" r="5.5" fill="#63d2ff" />
+        <circle class="bulb b4" cx="76" cy="260" r="6.5" fill="#ff5964" />
+        <circle class="bulb b3" cx="120" cy="268" r="6.5" fill="#ffd36e" />
+        <circle class="bulb b5" cx="182" cy="268" r="6.5" fill="#63d2ff" />
+        <circle class="bulb b2" cx="226" cy="260" r="6.5" fill="#fff3b0" />
+
+        <!-- Gift Boxes Under Tree -->
+        <g transform="translate(76, 286)">
+          <rect x="0" y="0" width="38" height="30" rx="5" fill="#e63946" />
+          <rect x="16" y="0" width="6" height="30" fill="#ffd36e" />
+          <rect x="0" y="12" width="38" height="6" fill="#ffd36e" />
+        </g>
+        <g transform="translate(186, 288)">
+          <rect x="0" y="0" width="36" height="28" rx="5" fill="#3a86ff" />
+          <rect x="15" y="0" width="6" height="28" fill="#fff3b0" />
+          <rect x="0" y="11" width="36" height="6" fill="#fff3b0" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Login Card (Name Gate) -->
+    <section id="login-card" class="login-card">
+      <form id="login-form" class="input-group" autocomplete="off">
+        <input
+          id="name-input"
+          class="name-input"
+          type="text"
+          placeholder="Un peru enna nu enter pannu..."
+          enterkeyhint="go"
+          autocorrect="off"
+          spellcheck="false"
+          maxlength="32"
+          required
+        />
+        <button id="submit-btn" class="submit-btn" type="submit">
+          Tell the Tree ✨
+        </button>
+      </form>
+    </section>
+
+    <!-- Live Merry Christmas & Sequential Memories -->
+    <section id="wish-section" class="wish-section" aria-live="polite">
+      <div id="merry-banner" class="merry-banner">
+        <div class="merry-eyebrow">✨ Live Christmas Blessing ✨</div>
+        <h1 class="merry-title">Merry Christmas</h1>
+        <div id="merry-name-tag" class="merry-name-tag"></div>
+      </div>
+
+      <div id="gallery-list" class="gallery-list"></div>
+
+      <div id="bottom-actions" class="bottom-actions">
+        <button id="replay-btn" class="ghost-btn" type="button">✨ Replay Surprise</button>
+        <button id="exit-btn" class="ghost-btn" type="button">🎄 Back to Tree</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <img id="lightbox-img" src="" alt="Christmas Memory" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Strictly only two allowed identities
+      const PROFILES = {
+        ramini: {
+          displayName: 'Ramini',
+          photos: [
+            { src: 'images/ramini-1.jpg', caption: 'unkoodave irupen' },
+            { src: 'images/ramini-2.jpg', caption: 'unakaga iruken' },
+            { src: 'images/ramini-3.jpg', caption: 'unoda irupen' }
+          ]
+        },
+        ramiya: {
+          displayName: 'Ramiya',
+          photos: [
+            { src: 'images/ramiya-1.jpg', caption: null },
+            { src: 'images/ramiya-2.jpg', caption: null },
+            { src: 'images/ramiya-3.jpg', caption: null }
+          ]
+        }
+      };
+
+      const BLESSING_TEXT = 'Nee nenaikura vishiyam kandippa kedaikum, neeyum eppothum happya irupa';
+      const GREETING_TEXT = 'Un peru enna?';
+      const GREETING_SUB = 'Tree kitta un peru solli login pannu 🎄';
+
+      // DOM refs
+      const speechBubble = document.getElementById('speech-bubble');
+      const speechTextEl = document.getElementById('speech-text');
+      const speechSubEl = document.getElementById('speech-sub');
+      const treeStage = document.getElementById('tree-stage');
+      const loginCard = document.getElementById('login-card');
+      const loginForm = document.getElementById('login-form');
+      const nameInput = document.getElementById('name-input');
+      const wishSection = document.getElementById('wish-section');
+      const merryBanner = document.getElementById('merry-banner');
+      const merryNameTag = document.getElementById('merry-name-tag');
+      const galleryList = document.getElementById('gallery-list');
+      const bottomActions = document.getElementById('bottom-actions');
+      const replayBtn = document.getElementById('replay-btn');
+      const exitBtn = document.getElementById('exit-btn');
+      const resetTopBtn = document.getElementById('reset-top');
+      const soundToggleBtn = document.getElementById('sound-toggle');
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      let soundEnabled = true;
+      let audioCtx = null;
+      let activeTimers = [];
+      let currentProfileKey = null;
+      let isAnimating = false;
+
+      function clearAllTimers() {
+        activeTimers.forEach((id) => clearTimeout(id));
+        activeTimers = [];
+      }
+
+      function schedule(fn, ms) {
+        const id = setTimeout(fn, ms);
+        activeTimers.push(id);
+        return id;
+      }
+
+      // Gentle Web Audio chimes (works cleanly offline and on mobile after user gesture)
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playNotes(freqs, stepMs = 140, duration = 0.45) {
+        const ctx = ensureAudio();
+        if (!ctx || !soundEnabled) return;
+        const now = ctx.currentTime;
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * (stepMs / 1000));
+          gain.gain.setValueAtTime(0.001, now + idx * (stepMs / 1000));
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * (stepMs / 1000) + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * (stepMs / 1000) + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * (stepMs / 1000));
+          osc.stop(now + idx * (stepMs / 1000) + duration + 0.05);
+        });
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) playNotes([523.25, 659.25], 100, 0.28);
+      });
+
+      // Typewriter speech animation with talking tree mouth
+      function speakText(text, subText, speedMs = 38, onDone) {
+        speechTextEl.innerHTML = '';
+        speechSubEl.textContent = subText || '';
+        treeStage.classList.add('talking');
+
+        let idx = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+
+        function tick() {
+          if (idx < text.length) {
+            speechTextEl.textContent = text.slice(0, idx + 1);
+            speechTextEl.appendChild(cursor);
+            idx += 1;
+            schedule(tick, speedMs);
+          } else {
+            treeStage.classList.remove('talking');
+            if (cursor.parentNode) cursor.remove();
+            if (typeof onDone === 'function') onDone();
+          }
+        }
+        tick();
+      }
+
+      // Snow + Fireworks Particle Engine
+      const canvas = document.getElementById('fx-canvas');
+      const ctx2d = canvas.getContext('2d');
+      let snowflakes = [];
+      let bursts = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initSnow() {
+        const count = Math.min(75, Math.floor(window.innerWidth / 5));
+        snowflakes = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2.4 + 0.8,
+          vy: Math.random() * 0.9 + 0.35,
+          vx: (Math.random() - 0.5) * 0.45,
+          alpha: Math.random() * 0.65 + 0.25
+        }));
+      }
+
+      function launchCelebrationBurst(cx, cy, count = 42) {
+        const palette = ['#ffd36e', '#ff5964', '#ffffff', '#63d2ff', '#7bf1a8'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.8 + 1.4;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: Math.random() * 3.2 + 1.5,
+            color: palette[i % palette.length],
+            life: 1,
+            decay: Math.random() * 0.015 + 0.012
+          });
+        }
+      }
+
+      function renderParticles() {
+        ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (const f of snowflakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > window.innerHeight + 6) {
+            f.y = -6;
+            f.x = Math.random() * window.innerWidth;
+          }
+          if (f.x > window.innerWidth + 6) f.x = -6;
+          if (f.x < -6) f.x = window.innerWidth + 6;
+
+          ctx2d.beginPath();
+          ctx2d.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = `rgba(240, 248, 255, ${f.alpha})`;
+          ctx2d.fill();
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          ctx2d.globalAlpha = p.life;
+          ctx2d.beginPath();
+          ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = p.color;
+          ctx2d.fill();
+        }
+        ctx2d.globalAlpha = 1;
+
+        requestAnimationFrame(renderParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initSnow();
+      });
+      resizeCanvas();
+      initSnow();
+      renderParticles();
+
+      // Home / Reset State
+      function showHome() {
+        clearAllTimers();
+        isAnimating = false;
+        currentProfileKey = null;
+
+        speechBubble.classList.remove('error', 'blessed');
+        treeStage.classList.remove('compact', 'talking');
+        loginCard.classList.remove('hidden');
+        wishSection.classList.remove('visible');
+        merryBanner.classList.remove('live');
+        bottomActions.classList.remove('visible');
+        resetTopBtn.style.display = 'none';
+        galleryList.innerHTML = '';
+        nameInput.value = '';
+
+        speakText(GREETING_TEXT, GREETING_SUB, 42);
+      }
+
+      // Run Surprise Flow for valid profile ("ramini" or "ramiya")
+      function startSurprise(profileKey) {
+        const profile = PROFILES[profileKey];
+        if (!profile) return;
+
+        clearAllTimers();
+        isAnimating = true;
+        currentProfileKey = profileKey;
+
+        speechBubble.classList.remove('error');
+        speechBubble.classList.add('blessed');
+        loginCard.classList.add('hidden');
+        resetTopBtn.style.display = 'inline-flex';
+        galleryList.innerHTML = '';
+        merryBanner.classList.remove('live');
+        bottomActions.classList.remove('visible');
+        wishSection.classList.remove('visible');
+
+        // Gentle festive chime
+        playNotes([523.25, 659.25, 783.99, 1046.5], 120, 0.55);
+
+        // Step 1: Tree speaks the exact blessing
+        speakText(BLESSING_TEXT, `🎄 For ${profile.displayName} ✨`, 36, () => {
+          // Step 2: Pause briefly, then show live Merry Christmas!
+          schedule(() => {
+            treeStage.classList.add('compact');
+            wishSection.classList.add('visible');
+            merryNameTag.textContent = `✨ ${profile.displayName} ✨`;
+
+            // Play celebratory chime & launch fireworks
+            playNotes([659.25, 659.25, 659.25, 523.25, 783.99, 659.25, 1046.5], 145, 0.5);
+            launchCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.34, 52);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 34), 320);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 34), 560);
+
+            requestAnimationFrame(() => {
+              merryBanner.classList.add('live');
+            });
+
+            // Step 3: Reveal images one by one
+            profile.photos.forEach((photo, index) => {
+              schedule(() => {
+                const card = document.createElement('article');
+                card.className = 'memory-card';
+
+                const imgWrap = document.createElement('div');
+                imgWrap.className = 'memory-img-wrap';
+
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = `${profile.displayName} memory ${index + 1}`;
+                img.loading = 'eager';
+                imgWrap.appendChild(img);
+                card.appendChild(imgWrap);
+
+                // Strictly add caption ONLY when defined (Ramini has captions; Ramiya has none)
+                if (photo.caption) {
+                  const cap = document.createElement('div');
+                  cap.className = 'memory-caption';
+                  cap.textContent = photo.caption;
+                  card.appendChild(cap);
+                }
+
+                card.addEventListener('click', () => {
+                  lightboxImg.src = photo.src;
+                  lightboxCaption.textContent = photo.caption || '';
+                  lightboxCaption.style.display = photo.caption ? 'block' : 'none';
+                  lightbox.classList.add('open');
+                });
+
+                galleryList.appendChild(card);
+                playNotes([783.99, 1046.5], 90, 0.35);
+
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => {
+                    card.classList.add('revealed');
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  });
+                });
+
+                if (index === profile.photos.length - 1) {
+                  schedule(() => {
+                    bottomActions.classList.add('visible');
+                    isAnimating = false;
+                  }, 700);
+                }
+              }, 1250 + index * 1450);
+            });
+          }, 1500);
+        });
+      }
+
+      // Mobile keyboard-aware UI so input & tree stay visible together
+      nameInput.addEventListener('focus', () => {
+        document.body.classList.add('keyboard-open');
+        setTimeout(() => {
+          loginCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 180);
+      });
+      nameInput.addEventListener('blur', () => {
+        document.body.classList.remove('keyboard-open');
+      });
+
+      // Form Submission (Strict Name Gate)
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        nameInput.blur();
+        const raw = nameInput.value.trim().toLowerCase();
+        if (!raw) {
+          nameInput.focus();
+          return;
+        }
+
+        if (raw === 'ramini' || raw === 'ramiya') {
+          startSurprise(raw);
+        } else {
+          // Reject any other name strictly
+          clearAllTimers();
+          speechBubble.classList.remove('blessed', 'error');
+          void speechBubble.offsetWidth; // trigger shake reflow
+          speechBubble.classList.add('error');
+          playNotes([330, 261.63], 130, 0.3);
+          nameInput.value = '';
+          speakText(
+            'Sorry! Indha Christmas surprise ungalukku illa 🎄',
+            'Valid name enter pannunga...',
+            32,
+            () => nameInput.focus()
+          );
+        }
+      });
+
+      // Lightbox handlers
+      lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      replayBtn.addEventListener('click', () => {
+        if (currentProfileKey) startSurprise(currentProfileKey);
+      });
+      exitBtn.addEventListener('click', showHome);
+      resetTopBtn.addEventListener('click', showHome);
+
+      // Start home talking tree greeting
+      showHome();
+    })();
+  </script>
+</body>
+</html>
