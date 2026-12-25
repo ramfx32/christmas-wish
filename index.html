@@ -36,14 +36,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      width: 100%;
+      min-height: 100%;
+      background: #050d17;
+    }
+
+    body {
       width: 100%;
       min-height: 100dvh;
       background: radial-gradient(circle at 50% 18%, #122b3e 0%, var(--bg-mid) 45%, var(--bg-top) 100%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     /* Ambient winter backdrop */
@@ -74,11 +80,12 @@
       max-width: 460px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      padding: max(14px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+      overflow-x: clip;
     }
 
     /* Top utility bar */
@@ -219,8 +226,8 @@
     }
 
     .tree-stage.compact {
-      width: 165px;
-      margin-bottom: 4px;
+      width: 120px;
+      margin: 0 auto 2px;
     }
 
     body.keyboard-open .tree-stage {
@@ -417,58 +424,87 @@
       letter-spacing: 0.5px;
     }
 
-    /* Sequential Photo Gallery */
-    .gallery-list {
+    /* Clean One-by-One Story Memory Stage */
+    .memory-stage {
       width: 100%;
-      margin-top: 20px;
-      display: flex;
+      margin-top: 14px;
+      display: none;
       flex-direction: column;
-      gap: 20px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .memory-stage.active {
+      display: flex;
     }
 
     .memory-card {
       width: 100%;
       border-radius: 22px;
       overflow: hidden;
-      background: rgba(12, 24, 38, 0.94);
-      border: 1px solid rgba(255, 211, 110, 0.34);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      contain: layout style;
+      background: rgba(11, 23, 37, 0.94);
+      border: 1px solid rgba(255, 211, 110, 0.38);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(255, 110, 145, 0.12);
       cursor: pointer;
+      touch-action: pan-y;
     }
 
-    .memory-card.revealed {
-      opacity: 1;
-      transform: translateY(0);
+    .story-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 12px 8px;
+      background: rgba(8, 17, 28, 0.9);
+    }
+
+    .story-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff758f, #ffd36e);
+      transition: width 0.25s linear;
+    }
+
+    .story-bar.done .story-bar-fill {
+      width: 100%;
+    }
+
+    .story-bar.active .story-bar-fill {
+      width: 100%;
+      transition: width 3.2s linear;
     }
 
     .memory-img-wrap {
       position: relative;
       width: 100%;
-      background: linear-gradient(110deg, #0b1929 30%, #152b42 50%, #0b1929 70%);
-      background-size: 200% 100%;
-      animation: cardShimmer 1.4s ease-in-out infinite;
-    }
-
-    .memory-img-wrap.loaded {
-      background: #07111b;
-      animation: none;
+      height: min(46dvh, 410px);
+      background: radial-gradient(circle at center, #13283f 0%, #07111b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
     .memory-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transform: scale(0.97);
+      transition: opacity 0.42s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .memory-img-wrap.loaded img {
       opacity: 1;
+      transform: scale(1);
     }
 
     .memory-loading-label {
@@ -478,7 +514,7 @@
       align-items: center;
       justify-content: center;
       font-size: 13px;
-      color: rgba(255, 211, 110, 0.78);
+      color: rgba(255, 211, 110, 0.8);
       letter-spacing: 0.4px;
       pointer-events: none;
     }
@@ -487,29 +523,102 @@
       display: none;
     }
 
-    @keyframes cardShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    .memory-counter-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 14, 24, 0.78);
+      border: 1px solid rgba(255, 211, 110, 0.35);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      pointer-events: none;
     }
 
     .memory-caption {
-      padding: 15px 16px;
+      padding: 13px 16px;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 20px;
       font-weight: 600;
       color: var(--gold);
       letter-spacing: 0.4px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(16, 33, 50, 0.95) 0%, rgba(10, 21, 33, 1) 100%);
+      background: linear-gradient(180deg, rgba(16, 33, 50, 0.96) 0%, rgba(10, 21, 33, 1) 100%);
       border-top: 1px solid rgba(255, 211, 110, 0.16);
+    }
+
+    .memory-nav-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-arrow-btn {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 211, 110, 0.3);
+      background: rgba(14, 29, 44, 0.9);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 72px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .nav-arrow-btn:active {
+      transform: scale(0.94);
+    }
+
+    .thumb-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .thumb-btn {
+      width: 48px;
+      height: 58px;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: #0a1726;
+      cursor: pointer;
+      opacity: 0.62;
+      transform: scale(0.94);
+      transition: all 0.25s ease;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 211, 110, 0.45);
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .bottom-actions {
       width: 100%;
-      margin-top: 22px;
+      margin-top: 8px;
       display: none;
       gap: 10px;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .bottom-actions.visible {
@@ -517,16 +626,15 @@
     }
 
     .ghost-btn {
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(16, 33, 49, 0.88);
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
     /* Fullscreen Lightbox */
@@ -774,10 +882,30 @@
         <div id="merry-name-tag" class="merry-name-tag"></div>
       </div>
 
-      <div id="gallery-list" class="gallery-list"></div>
+      <div id="memory-stage" class="memory-stage">
+        <article id="memory-card" class="memory-card" aria-label="Memory photo">
+          <div id="story-bars" class="story-bars">
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+          </div>
+          <div id="memory-img-wrap" class="memory-img-wrap">
+            <div class="memory-loading-label">✨ Loading memory...</div>
+            <img id="memory-img" src="" alt="Christmas memory" />
+            <div id="memory-counter" class="memory-counter-pill">1 / 3</div>
+          </div>
+          <div id="memory-caption" class="memory-caption" style="display:none;"></div>
+        </article>
+
+        <div class="memory-nav-row">
+          <button id="prev-btn" class="nav-arrow-btn" type="button">‹ Prev</button>
+          <div id="thumb-strip" class="thumb-strip"></div>
+          <button id="next-btn" class="nav-arrow-btn" type="button">Next ›</button>
+        </div>
+      </div>
 
       <div id="bottom-actions" class="bottom-actions">
-        <button id="replay-btn" class="ghost-btn" type="button">✨ Replay Surprise</button>
+        <button id="replay-btn" class="ghost-btn" type="button">✨ Replay 1-by-1</button>
         <button id="exit-btn" class="ghost-btn" type="button">🎄 Back to Tree</button>
       </div>
     </section>
@@ -829,7 +957,16 @@
       const wishSection = document.getElementById('wish-section');
       const merryBanner = document.getElementById('merry-banner');
       const merryNameTag = document.getElementById('merry-name-tag');
-      const galleryList = document.getElementById('gallery-list');
+      const memoryStage = document.getElementById('memory-stage');
+      const memoryCard = document.getElementById('memory-card');
+      const storyBars = Array.from(document.querySelectorAll('#story-bars .story-bar'));
+      const memoryImgWrap = document.getElementById('memory-img-wrap');
+      const memoryImg = document.getElementById('memory-img');
+      const memoryCounter = document.getElementById('memory-counter');
+      const memoryCaption = document.getElementById('memory-caption');
+      const thumbStrip = document.getElementById('thumb-strip');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
       const bottomActions = document.getElementById('bottom-actions');
       const replayBtn = document.getElementById('replay-btn');
       const exitBtn = document.getElementById('exit-btn');
@@ -921,11 +1058,45 @@
         tick();
       }
 
-      // Snow + Fireworks Particle Engine
+      // Glowing & Flying Hearts + Soft Twinkling Snowflakes + Celebration Bursts Engine
       const canvas = document.getElementById('fx-canvas');
       const ctx2d = canvas.getContext('2d');
       let snowflakes = [];
+      let flyingHearts = [];
       let bursts = [];
+
+      // Pre-render glowing heart sprites onto tiny offscreen canvases for ultra-smooth 60fps mobile rendering
+      const heartSprites = ['#ff4d6d', '#ff758f', '#ffd36e', '#ff8fab'].map((color) => {
+        const size = 64;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+
+        // Soft radial glow behind the heart
+        const grad = g.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, 28);
+        grad.addColorStop(0, color + 'aa');
+        grad.addColorStop(0.55, color + '33');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, size, size);
+
+        // Crisp glowing heart shape
+        g.save();
+        g.translate(size / 2, size / 2 + 2);
+        g.beginPath();
+        g.moveTo(0, 10);
+        g.bezierCurveTo(-15, -2, -16, -15, -7, -15);
+        g.bezierCurveTo(-2, -15, 0, -10, 0, -8);
+        g.bezierCurveTo(0, -10, 2, -15, 7, -15);
+        g.bezierCurveTo(16, -15, 15, -2, 0, 10);
+        g.closePath();
+        g.fillStyle = color;
+        g.fill();
+        g.restore();
+
+        return c;
+      });
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -934,39 +1105,56 @@
         ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function initSnow() {
-        const count = Math.min(45, Math.floor(window.innerWidth / 8));
-        snowflakes = Array.from({ length: count }, () => ({
+      function initBackgroundFX() {
+        const snowCount = Math.min(28, Math.floor(window.innerWidth / 14));
+        snowflakes = Array.from({ length: snowCount }, () => ({
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
-          r: Math.random() * 2.4 + 0.8,
-          vy: Math.random() * 0.9 + 0.35,
-          vx: (Math.random() - 0.5) * 0.45,
-          alpha: Math.random() * 0.65 + 0.25
+          r: Math.random() * 1.9 + 0.7,
+          vy: Math.random() * 0.65 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.5 + 0.2
+        }));
+
+        const heartCount = Math.min(18, Math.max(10, Math.floor(window.innerWidth / 24)));
+        flyingHearts = Array.from({ length: heartCount }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: Math.random() * 20 + 18,
+          vy: Math.random() * 0.75 + 0.45,
+          swayAmp: Math.random() * 0.6 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.45 + 0.35,
+          sprite: heartSprites[Math.floor(Math.random() * heartSprites.length)]
         }));
       }
 
-      function launchCelebrationBurst(cx, cy, count = 42) {
-        const palette = ['#ffd36e', '#ff5964', '#ffffff', '#63d2ff', '#7bf1a8'];
+      function launchCelebrationBurst(cx, cy, count = 30) {
+        const palette = ['#ffd36e', '#ff4d6d', '#ffffff', '#ff8fab', '#7bf1a8'];
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 4.8 + 1.4;
+          const speed = Math.random() * 4.5 + 1.4;
           bursts.push({
             x: cx,
             y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 1.2,
-            r: Math.random() * 3.2 + 1.5,
+            r: Math.random() * 3 + 1.5,
             color: palette[i % palette.length],
             life: 1,
-            decay: Math.random() * 0.015 + 0.012
+            decay: Math.random() * 0.015 + 0.012,
+            isHeart: i % 3 === 0,
+            sprite: heartSprites[i % heartSprites.length]
           });
         }
       }
 
+      let frameTick = 0;
       function renderParticles() {
+        frameTick += 0.025;
         ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
+        // Soft twinkling snow/sparkles
         for (const f of snowflakes) {
           f.y += f.vy;
           f.x += f.vx;
@@ -983,21 +1171,41 @@
           ctx2d.fill();
         }
 
+        // Glowing & flying hearts rising upward smoothly
+        for (const h of flyingHearts) {
+          h.y -= h.vy;
+          h.x += Math.sin(frameTick + h.phase) * h.swayAmp;
+          if (h.y < -h.size) {
+            h.y = window.innerHeight + h.size;
+            h.x = Math.random() * window.innerWidth;
+          }
+          const pulse = 0.85 + 0.15 * Math.sin(frameTick * 1.8 + h.phase);
+          const drawSize = h.size * pulse;
+          ctx2d.globalAlpha = h.alpha * pulse;
+          ctx2d.drawImage(h.sprite, h.x - drawSize / 2, h.y - drawSize / 2, drawSize, drawSize);
+        }
+
+        // Celebration bursts
         for (let i = bursts.length - 1; i >= 0; i--) {
           const p = bursts[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.06;
+          p.vy += 0.055;
           p.life -= p.decay;
           if (p.life <= 0) {
             bursts.splice(i, 1);
             continue;
           }
           ctx2d.globalAlpha = p.life;
-          ctx2d.beginPath();
-          ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx2d.fillStyle = p.color;
-          ctx2d.fill();
+          if (p.isHeart) {
+            const s = 18 * p.life + 6;
+            ctx2d.drawImage(p.sprite, p.x - s / 2, p.y - s / 2, s, s);
+          } else {
+            ctx2d.beginPath();
+            ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx2d.fillStyle = p.color;
+            ctx2d.fill();
+          }
         }
         ctx2d.globalAlpha = 1;
 
@@ -1006,15 +1214,89 @@
 
       window.addEventListener('resize', () => {
         resizeCanvas();
-        initSnow();
+        initBackgroundFX();
       });
       resizeCanvas();
-      initSnow();
+      initBackgroundFX();
       renderParticles();
+
+      let activeSlideIndex = 0;
+      let autoAdvanceTimer = null;
+
+      function clearAutoAdvance() {
+        if (autoAdvanceTimer) {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+      }
+
+      function renderSlide(profile, index, autoPlayNext) {
+        clearAutoAdvance();
+        const total = profile.photos.length;
+        activeSlideIndex = ((index % total) + total) % total;
+        const photo = profile.photos[activeSlideIndex];
+
+        // Update story progress bars
+        storyBars.forEach((bar, i) => {
+          bar.classList.remove('done', 'active');
+          void bar.offsetWidth;
+          if (i < activeSlideIndex) {
+            bar.classList.add('done');
+          } else if (i === activeSlideIndex) {
+            if (autoPlayNext) {
+              requestAnimationFrame(() => bar.classList.add('active'));
+            } else {
+              bar.classList.add('done');
+            }
+          }
+        });
+
+        // Update thumbnails active highlight
+        Array.from(thumbStrip.children).forEach((btn, i) => {
+          btn.classList.toggle('active', i === activeSlideIndex);
+        });
+
+        // Swap photo smoothly
+        memoryImgWrap.classList.remove('loaded');
+        memoryImg.src = photo.src;
+        memoryImg.alt = `${profile.displayName} memory ${activeSlideIndex + 1}`;
+        memoryCounter.textContent = `${activeSlideIndex + 1} / ${total}`;
+
+        // Strictly show caption ONLY for Ramini (null for Ramiya)
+        if (photo.caption) {
+          memoryCaption.textContent = photo.caption;
+          memoryCaption.style.display = 'block';
+        } else {
+          memoryCaption.textContent = '';
+          memoryCaption.style.display = 'none';
+        }
+
+        const markLoaded = () => memoryImgWrap.classList.add('loaded');
+        if (memoryImg.complete && memoryImg.naturalWidth > 0) {
+          requestAnimationFrame(markLoaded);
+        } else {
+          memoryImg.onload = markLoaded;
+          memoryImg.onerror = markLoaded;
+        }
+
+        playNotes([783.99, 1046.5], 80, 0.3);
+
+        if (autoPlayNext && activeSlideIndex < total - 1) {
+          autoAdvanceTimer = setTimeout(() => {
+            if (currentProfileKey === profile.key) {
+              renderSlide(profile, activeSlideIndex + 1, true);
+            }
+          }, 3200);
+        } else if (!autoPlayNext || activeSlideIndex === total - 1) {
+          bottomActions.classList.add('visible');
+          isAnimating = false;
+        }
+      }
 
       // Home / Reset State
       function showHome() {
         clearAllTimers();
+        clearAutoAdvance();
         isAnimating = false;
         currentProfileKey = null;
 
@@ -1023,9 +1305,11 @@
         loginCard.classList.remove('hidden');
         wishSection.classList.remove('visible');
         merryBanner.classList.remove('live');
+        memoryStage.classList.remove('active');
         bottomActions.classList.remove('visible');
         resetTopBtn.style.display = 'none';
-        galleryList.innerHTML = '';
+        thumbStrip.innerHTML = '';
+        memoryImg.src = '';
         nameInput.value = '';
 
         speakText(GREETING_TEXT, GREETING_SUB, 42);
@@ -1035,8 +1319,10 @@
       function startSurprise(profileKey) {
         const profile = PROFILES[profileKey];
         if (!profile) return;
+        profile.key = profileKey;
 
         clearAllTimers();
+        clearAutoAdvance();
         isAnimating = true;
         currentProfileKey = profileKey;
 
@@ -1044,32 +1330,35 @@
         speechBubble.classList.add('blessed');
         loginCard.classList.add('hidden');
         resetTopBtn.style.display = 'inline-flex';
-        galleryList.innerHTML = '';
         merryBanner.classList.remove('live');
+        memoryStage.classList.remove('active');
         bottomActions.classList.remove('visible');
         wishSection.classList.remove('visible');
 
-        // Preload & pre-decode all 3 images immediately while the tree speaks so they never stall
-        const preloadedImages = profile.photos.map((photo) => {
+        // Build 3 clickable thumbnails immediately
+        thumbStrip.innerHTML = '';
+        profile.photos.forEach((photo, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'thumb-btn';
+          btn.setAttribute('aria-label', `Photo ${idx + 1}`);
+          const tImg = document.createElement('img');
+          tImg.src = photo.src;
+          tImg.alt = `${profile.displayName} ${idx + 1}`;
+          tImg.decoding = 'async';
+          btn.appendChild(tImg);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderSlide(profile, idx, false);
+          });
+          thumbStrip.appendChild(btn);
+        });
+
+        // Preload & pre-decode all 3 images in background
+        profile.photos.forEach((photo) => {
           const pre = new Image();
           pre.decoding = 'async';
           pre.src = photo.src;
-          const ready = new Promise((resolve) => {
-            const done = () => {
-              if (typeof pre.decode === 'function') {
-                pre.decode().catch(() => {}).finally(resolve);
-              } else {
-                resolve();
-              }
-            };
-            if (pre.complete && pre.naturalWidth > 0) {
-              done();
-            } else {
-              pre.addEventListener('load', done, { once: true });
-              pre.addEventListener('error', resolve, { once: true });
-            }
-          });
-          return { pre, ready };
         });
 
         // Gentle festive chime
@@ -1077,106 +1366,71 @@
 
         // Step 1: Tree speaks the exact blessing
         speakText(BLESSING_TEXT, `🎄 For ${profile.displayName} ✨`, 36, () => {
-          // Step 2: Pause briefly, then show live Merry Christmas!
+          // Step 2: Show live Merry Christmas!
           schedule(() => {
             treeStage.classList.add('compact');
             wishSection.classList.add('visible');
             merryNameTag.textContent = `✨ ${profile.displayName} ✨`;
 
-            // Play celebratory chime & launch fireworks
             playNotes([659.25, 659.25, 659.25, 523.25, 783.99, 659.25, 1046.5], 145, 0.5);
-            launchCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.34, 36);
-            schedule(() => launchCelebrationBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 24), 320);
-            schedule(() => launchCelebrationBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 24), 560);
+            launchCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.34, 34);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 22), 320);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 22), 560);
 
             requestAnimationFrame(() => {
               merryBanner.classList.add('live');
             });
 
-            // Step 3: Reveal images one by one cleanly with zero layout jump
-            const runSessionKey = currentProfileKey;
-            profile.photos.forEach((photo, index) => {
-              schedule(() => {
-                if (currentProfileKey !== runSessionKey) return;
-
-                const card = document.createElement('article');
-                card.className = 'memory-card';
-
-                const imgWrap = document.createElement('div');
-                imgWrap.className = 'memory-img-wrap';
-                imgWrap.style.aspectRatio = `${photo.w} / ${photo.h}`;
-
-                const loadingLabel = document.createElement('div');
-                loadingLabel.className = 'memory-loading-label';
-                loadingLabel.textContent = '✨ Loading memory...';
-                imgWrap.appendChild(loadingLabel);
-
-                const img = document.createElement('img');
-                img.src = photo.src;
-                img.alt = `${profile.displayName} memory ${index + 1}`;
-                img.decoding = 'async';
-                img.loading = 'eager';
-                imgWrap.appendChild(img);
-                card.appendChild(imgWrap);
-
-                // Strictly add caption ONLY when defined (Ramini has captions; Ramiya has none)
-                if (photo.caption) {
-                  const cap = document.createElement('div');
-                  cap.className = 'memory-caption';
-                  cap.textContent = photo.caption;
-                  card.appendChild(cap);
-                }
-
-                card.addEventListener('click', () => {
-                  lightboxImg.src = photo.src;
-                  lightboxCaption.textContent = photo.caption || '';
-                  lightboxCaption.style.display = photo.caption ? 'block' : 'none';
-                  lightbox.classList.add('open');
-                });
-
-                galleryList.appendChild(card);
-
-                const markImageLoaded = () => {
-                  imgWrap.classList.add('loaded');
-                };
-
-                preloadedImages[index].ready.then(() => {
-                  markImageLoaded();
-                });
-                if (img.complete && img.naturalWidth > 0) {
-                  markImageLoaded();
-                } else {
-                  img.addEventListener('load', markImageLoaded, { once: true });
-                  img.addEventListener('error', markImageLoaded, { once: true });
-                }
-
-                playNotes([783.99, 1046.5], 90, 0.35);
-
-                requestAnimationFrame(() => {
-                  requestAnimationFrame(() => {
-                    card.classList.add('revealed');
-                  });
-                });
-
-                if (index === 0) {
-                  schedule(() => {
-                    if (currentProfileKey === runSessionKey) {
-                      merryBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                  }, 180);
-                }
-
-                if (index === profile.photos.length - 1) {
-                  schedule(() => {
-                    bottomActions.classList.add('visible');
-                    isAnimating = false;
-                  }, 700);
-                }
-              }, 1150 + index * 1350);
-            });
-          }, 1400);
+            // Step 3: Open the one-by-one 3-image stage cleanly in view
+            schedule(() => {
+              if (currentProfileKey !== profileKey) return;
+              memoryStage.classList.add('active');
+              bottomActions.classList.add('visible');
+              renderSlide(profile, 0, true);
+            }, 950);
+          }, 1350);
         });
       }
+
+      // Prev / Next / Swipe / Lightbox controls
+      prevBtn.addEventListener('click', () => {
+        if (!currentProfileKey) return;
+        const p = PROFILES[currentProfileKey];
+        p.key = currentProfileKey;
+        renderSlide(p, activeSlideIndex - 1, false);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (!currentProfileKey) return;
+        const p = PROFILES[currentProfileKey];
+        p.key = currentProfileKey;
+        renderSlide(p, activeSlideIndex + 1, false);
+      });
+
+      let touchStartX = 0;
+      memoryCard.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+      memoryCard.addEventListener('touchend', (e) => {
+        if (!currentProfileKey || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          const p = PROFILES[currentProfileKey];
+          p.key = currentProfileKey;
+          renderSlide(p, dx < 0 ? activeSlideIndex + 1 : activeSlideIndex - 1, false);
+        }
+      }, { passive: true });
+
+      memoryImgWrap.addEventListener('click', () => {
+        if (!currentProfileKey) return;
+        const photo = PROFILES[currentProfileKey].photos[activeSlideIndex];
+        lightboxImg.src = photo.src;
+        lightboxCaption.textContent = photo.caption || '';
+        lightboxCaption.style.display = photo.caption ? 'block' : 'none';
+        lightbox.classList.add('open');
+      });
 
       // Mobile keyboard-aware UI so input & tree stay visible together
       let blurTimer = null;
