@@ -97,28 +97,26 @@
       gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(16, 33, 49, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 12px;
       font-weight: 500;
       color: var(--gold);
       letter-spacing: 0.3px;
-      backdrop-filter: blur(10px);
     }
 
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(16, 33, 49, 0.88);
       color: var(--text-main);
       font-size: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(10px);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -139,12 +137,11 @@
     .speech-bubble {
       position: relative;
       width: 100%;
-      background: var(--glass-bg);
+      background: rgba(13, 28, 43, 0.92);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
       padding: 16px 18px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
       text-align: center;
       transition: border-color 0.3s ease, transform 0.3s ease;
     }
@@ -295,11 +292,10 @@
     /* Login Card */
     .login-card {
       width: 100%;
-      background: var(--glass-bg);
+      background: rgba(13, 28, 43, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 24px;
       padding: 18px;
-      backdrop-filter: blur(16px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
@@ -376,13 +372,12 @@
       width: 100%;
       padding: 18px 14px;
       border-radius: 24px;
-      background: linear-gradient(145deg, rgba(230, 57, 70, 0.22), rgba(255, 211, 110, 0.14), rgba(27, 107, 70, 0.25));
+      background: linear-gradient(145deg, rgba(60, 22, 34, 0.92), rgba(28, 37, 45, 0.94), rgba(16, 48, 36, 0.92));
       border: 1px solid rgba(255, 211, 110, 0.48);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 211, 110, 0.18);
-      backdrop-filter: blur(12px);
       opacity: 0;
-      transform: scale(0.86) translateY(16px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.92) translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .merry-banner.live {
@@ -435,30 +430,66 @@
       width: 100%;
       border-radius: 22px;
       overflow: hidden;
-      background: rgba(12, 24, 38, 0.85);
+      background: rgba(12, 24, 38, 0.94);
       border: 1px solid rgba(255, 211, 110, 0.34);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       opacity: 0;
-      transform: translateY(34px) scale(0.94);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      contain: layout style;
       cursor: pointer;
     }
 
     .memory-card.revealed {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .memory-img-wrap {
       position: relative;
       width: 100%;
+      background: linear-gradient(110deg, #0b1929 30%, #152b42 50%, #0b1929 70%);
+      background-size: 200% 100%;
+      animation: cardShimmer 1.4s ease-in-out infinite;
+    }
+
+    .memory-img-wrap.loaded {
       background: #07111b;
+      animation: none;
     }
 
     .memory-img-wrap img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .memory-img-wrap.loaded img {
+      opacity: 1;
+    }
+
+    .memory-loading-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255, 211, 110, 0.78);
+      letter-spacing: 0.4px;
+      pointer-events: none;
+    }
+
+    .memory-img-wrap.loaded .memory-loading-label {
+      display: none;
+    }
+
+    @keyframes cardShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .memory-caption {
@@ -768,17 +799,17 @@
         ramini: {
           displayName: 'Ramini',
           photos: [
-            { src: 'images/ramini-1.jpg', caption: 'unkoodave irupen' },
-            { src: 'images/ramini-2.jpg', caption: 'unakaga iruken' },
-            { src: 'images/ramini-3.jpg', caption: 'unoda irupen' }
+            { src: 'images/ramini-1.jpg', caption: 'unkoodave irupen', w: 576, h: 1024 },
+            { src: 'images/ramini-2.jpg', caption: 'unakaga iruken', w: 768, h: 1024 },
+            { src: 'images/ramini-3.jpg', caption: 'unoda irupen', w: 571, h: 1024 }
           ]
         },
         ramiya: {
           displayName: 'Ramiya',
           photos: [
-            { src: 'images/ramiya-1.jpg', caption: null },
-            { src: 'images/ramiya-2.jpg', caption: null },
-            { src: 'images/ramiya-3.jpg', caption: null }
+            { src: 'images/ramiya-1.jpg', caption: null, w: 819, h: 1024 },
+            { src: 'images/ramiya-2.jpg', caption: null, w: 681, h: 1024 },
+            { src: 'images/ramiya-3.jpg', caption: null, w: 576, h: 1024 }
           ]
         }
       };
@@ -897,14 +928,14 @@
       let bursts = [];
 
       function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = window.innerWidth * dpr;
         canvas.height = window.innerHeight * dpr;
         ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function initSnow() {
-        const count = Math.min(75, Math.floor(window.innerWidth / 5));
+        const count = Math.min(45, Math.floor(window.innerWidth / 8));
         snowflakes = Array.from({ length: count }, () => ({
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
@@ -1018,6 +1049,29 @@
         bottomActions.classList.remove('visible');
         wishSection.classList.remove('visible');
 
+        // Preload & pre-decode all 3 images immediately while the tree speaks so they never stall
+        const preloadedImages = profile.photos.map((photo) => {
+          const pre = new Image();
+          pre.decoding = 'async';
+          pre.src = photo.src;
+          const ready = new Promise((resolve) => {
+            const done = () => {
+              if (typeof pre.decode === 'function') {
+                pre.decode().catch(() => {}).finally(resolve);
+              } else {
+                resolve();
+              }
+            };
+            if (pre.complete && pre.naturalWidth > 0) {
+              done();
+            } else {
+              pre.addEventListener('load', done, { once: true });
+              pre.addEventListener('error', resolve, { once: true });
+            }
+          });
+          return { pre, ready };
+        });
+
         // Gentle festive chime
         playNotes([523.25, 659.25, 783.99, 1046.5], 120, 0.55);
 
@@ -1031,26 +1085,36 @@
 
             // Play celebratory chime & launch fireworks
             playNotes([659.25, 659.25, 659.25, 523.25, 783.99, 659.25, 1046.5], 145, 0.5);
-            launchCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.34, 52);
-            schedule(() => launchCelebrationBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 34), 320);
-            schedule(() => launchCelebrationBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 34), 560);
+            launchCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.34, 36);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.25, window.innerHeight * 0.28, 24), 320);
+            schedule(() => launchCelebrationBurst(window.innerWidth * 0.75, window.innerHeight * 0.28, 24), 560);
 
             requestAnimationFrame(() => {
               merryBanner.classList.add('live');
             });
 
-            // Step 3: Reveal images one by one
+            // Step 3: Reveal images one by one cleanly with zero layout jump
+            const runSessionKey = currentProfileKey;
             profile.photos.forEach((photo, index) => {
               schedule(() => {
+                if (currentProfileKey !== runSessionKey) return;
+
                 const card = document.createElement('article');
                 card.className = 'memory-card';
 
                 const imgWrap = document.createElement('div');
                 imgWrap.className = 'memory-img-wrap';
+                imgWrap.style.aspectRatio = `${photo.w} / ${photo.h}`;
+
+                const loadingLabel = document.createElement('div');
+                loadingLabel.className = 'memory-loading-label';
+                loadingLabel.textContent = '✨ Loading memory...';
+                imgWrap.appendChild(loadingLabel);
 
                 const img = document.createElement('img');
                 img.src = photo.src;
                 img.alt = `${profile.displayName} memory ${index + 1}`;
+                img.decoding = 'async';
                 img.loading = 'eager';
                 imgWrap.appendChild(img);
                 card.appendChild(imgWrap);
@@ -1071,14 +1135,36 @@
                 });
 
                 galleryList.appendChild(card);
+
+                const markImageLoaded = () => {
+                  imgWrap.classList.add('loaded');
+                };
+
+                preloadedImages[index].ready.then(() => {
+                  markImageLoaded();
+                });
+                if (img.complete && img.naturalWidth > 0) {
+                  markImageLoaded();
+                } else {
+                  img.addEventListener('load', markImageLoaded, { once: true });
+                  img.addEventListener('error', markImageLoaded, { once: true });
+                }
+
                 playNotes([783.99, 1046.5], 90, 0.35);
 
                 requestAnimationFrame(() => {
                   requestAnimationFrame(() => {
                     card.classList.add('revealed');
-                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                   });
                 });
+
+                if (index === 0) {
+                  schedule(() => {
+                    if (currentProfileKey === runSessionKey) {
+                      merryBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }, 180);
+                }
 
                 if (index === profile.photos.length - 1) {
                   schedule(() => {
@@ -1086,9 +1172,9 @@
                     isAnimating = false;
                   }, 700);
                 }
-              }, 1250 + index * 1450);
+              }, 1150 + index * 1350);
             });
-          }, 1500);
+          }, 1400);
         });
       }
 
