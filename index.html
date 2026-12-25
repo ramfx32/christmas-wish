@@ -1093,14 +1093,19 @@
       }
 
       // Mobile keyboard-aware UI so input & tree stay visible together
+      let blurTimer = null;
       nameInput.addEventListener('focus', () => {
+        if (blurTimer) clearTimeout(blurTimer);
         document.body.classList.add('keyboard-open');
         setTimeout(() => {
           loginCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 180);
       });
       nameInput.addEventListener('blur', () => {
-        document.body.classList.remove('keyboard-open');
+        // Delay layout expansion so tapping the submit button never shifts it away mid-tap
+        blurTimer = setTimeout(() => {
+          document.body.classList.remove('keyboard-open');
+        }, 280);
       });
 
       // Form Submission (Strict Name Gate)
